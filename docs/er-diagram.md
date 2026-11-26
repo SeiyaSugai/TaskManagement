@@ -8,32 +8,49 @@ VSCode のプレビューや GitHub では、下の図が自動で描画され�
 
 ```mermaid
 erDiagram
-    Board ||--o{ List : "持つ"
-    Board ||--o{ Label : "定義する"
-    List  ||--o{ Card : "持つ"
-    Card  }o--o{ Label : "付ける"
+    boards ||--o{ lists : "持つ"
+    boards ||--o{ labels : "定義する"
+    lists  ||--o{ cards : "持つ"
+    cards  ||--o{ card_labels : ""
+    labels ||--o{ card_labels : ""
 
-    Board {
-        string id
-        string title
+    boards {
+        bigint id PK
+        varchar title
+        timestamp created_at
+        timestamp updated_at
     }
-    List {
-        string id
-        string title
-        number order
+    lists {
+        bigint id PK
+        bigint board_id FK
+        varchar title
+        integer position
+        boolean is_done
+        timestamp created_at
+        timestamp updated_at
     }
-    Card {
-        string id
-        string title
-        string description
-        string dueDate
-        string[] labelIds
-        number order
+    cards {
+        bigint id PK
+        bigint list_id FK
+        varchar title
+        text description
+        date due_date
+        varchar importance
+        boolean is_daily
+        date daily_completed_on
+        integer position
+        timestamp created_at
+        timestamp updated_at
     }
-    Label {
-        string id
-        string name
-        string color
+    labels {
+        bigint id PK
+        bigint board_id FK
+        varchar name
+        varchar color
+    }
+    card_labels {
+        bigint card_id PK, FK
+        bigint label_id PK, FK
     }
 ```
 
@@ -41,13 +58,13 @@ erDiagram
 
 | 関係 | 意味 |
 | --- | --- |
-| Board 1 ― 多 List | 1つのボードに、複数のリストがある |
-| List 1 ― 多 Card | 1つのリストに、複数のカードがある |
-| Board 1 ― 多 Label | ラベルはボードごとに定義する |
-| Card 多 ― 多 Label | 1枚のカードに複数のラベルを付けられ、1つのラベルを複数のカードに付けられる（Card の labelIds で保持） |
+| boards 1 ― 多 lists | 1つのボードに、複数のリストがある |
+| lists 1 ― 多 cards | 1つのリストに、複数のカードがある |
+| boards 1 ― 多 labels | ラベルはボードごとに定義する |
+| cards 多 ― 多 labels | 1枚のカードに複数のラベルを付けられ、1つのラベルを複数のカードに付けられる。中間テーブル `card_labels` で紐づける |
 
 ※ 第1段階・第2段階ではボードは1つだけ。複数ボード（F-14）は将来機能。
 
 ## 関連ドキュメント
 
-- 各項目の型・制約・保存形式：[データ設計](data-design.md)
+- 各カラムの型・制約：[データベース設計](database-design.md)
