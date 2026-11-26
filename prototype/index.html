@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>タスク管理（プロトタイプ）</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>タスク管理</h1>
+    <span class="proto-note">プロトタイプ：データは保存されません</span>
+    <button id="next-day" class="demo-btn" title="毎日カードのリセットを確認するためのデモ用ボタン">今日: <span id="today-label"></span>　＋1日進める（デモ）</button>
+    <input id="search" class="search" type="search" placeholder="検索：カードを絞り込み">
+  </header>
+
+  <main id="board" class="board"></main>
+
+  <!-- カード詳細モーダル -->
+  <div id="card-modal" class="overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-label="カード詳細">
+      <div class="modal-head">
+        <input id="m-title" class="m-title" type="text" aria-label="カードタイトル">
+        <button id="m-close-x" class="icon-btn" aria-label="閉じる">×</button>
+      </div>
+      <label class="m-label" for="m-desc">説明文</label>
+      <textarea id="m-desc" rows="5"></textarea>
+      <label class="m-label" for="m-due">期限日</label>
+      <input id="m-due" type="date">
+      <div class="m-label">重要度</div>
+      <div id="m-importance" class="seg"></div>
+      <label class="check-row"><input id="m-daily" type="checkbox"> 毎日やるカード</label>
+      <div class="m-label">ラベル</div>
+      <div id="m-labels" class="label-picker"></div>
+      <div class="modal-foot">
+        <button id="m-delete" class="btn danger">削除</button>
+        <button id="m-close" class="btn">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- リスト削除の確認ダイアログ -->
+  <div id="confirm-modal" class="overlay" hidden>
+    <div class="modal small" role="alertdialog" aria-modal="true">
+      <p id="confirm-text"></p>
+      <div class="modal-foot">
+        <button id="confirm-cancel" class="btn">キャンセル</button>
+        <button id="confirm-ok" class="btn danger">削除する</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
