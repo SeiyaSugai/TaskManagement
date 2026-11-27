@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16
+    container_name: taskmanagement-db
+    environment:
+      POSTGRES_DB: taskmanagement
+      POSTGRES_USER: taskmanagement
+      POSTGRES_PASSWORD: taskmanagement
+      TZ: Asia/Tokyo
+    ports:
+      # 認証がないため、自分のPC（127.0.0.1）からだけ接続できるようにする
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:

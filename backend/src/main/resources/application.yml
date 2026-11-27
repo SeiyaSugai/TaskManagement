@@ -1,0 +1,14 @@
+server:
+  port: 8080
+  # 認証がないため、自分のPCからだけ接続できるようにする
+  address: 127.0.0.1
+
+spring:
+  application:
+    name: taskmanagement
+  # DB接続を使わない間の一時設定（DB接続を戻すときは、この exclude を削除する）
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+      - org.springframework.boot.autoconfigure.flyway.FlywayAutoConfiguration
